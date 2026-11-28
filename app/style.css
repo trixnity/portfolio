@@ -1,0 +1,10 @@
+/* Base resets only. The public site styles live in app/(public)/public.css and the admin in app/admin/admin.css. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,sans-serif;color:#1f1b16;background:#f7f4ee}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:2px solid #b3431f;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

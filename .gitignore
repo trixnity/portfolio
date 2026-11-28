@@ -1,0 +1,12 @@
+.obsidian
+portfolio_plan/
+node_modules/
+.next/
+# Secrets: never commit any env file. Only the empty template is shared.
+.env
+.env.*
+*.env
+!.env.example
+*.tsbuildinfo
+supabase/
+setup.md
