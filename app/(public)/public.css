@@ -31,22 +31,24 @@
 .public .mark{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
 
 /* Header */
-.public .site-header{position:sticky;top:0;z-index:30;border-bottom:1px solid transparent;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
-.public .site-header[data-scrolled]{background:rgba(10,16,29,.72);border-bottom-color:var(--line);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+/* Header: its own raised navy band, always visible, so it never reads as part of the page */
+.public .site-header{position:sticky;top:0;z-index:30;background:rgba(19,30,52,.92);border-bottom:1px solid var(--line-strong);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);transition:box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.public .site-header[data-scrolled]{background:rgba(19,30,52,.85);box-shadow:0 12px 32px -12px rgba(0,0,0,.6)}
 .public .site-header-inner{width:min(1160px,calc(100% - 48px));height:68px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
 .public .wordmark{display:inline-flex;align-items:center;gap:10px;min-width:0;font-size:16px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap}
 .public .wordmark .mark{margin-left:-6px;transform:translateY(4px)}
+.public .site-footer .monogram{background:#0c1424}
 .public .monogram{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--line-strong);border-radius:8px;background:linear-gradient(180deg,#1a2740,#111b2e);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.02em;color:var(--text)}
 .public .site-header nav{display:flex;align-items:center;gap:2px}
 .public .site-header nav a{display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-2);text-decoration:none;transition:background-color .15s var(--ease),color .15s var(--ease)}
-.public .site-header nav a:hover{color:var(--text);background:rgba(231,236,244,.05)}
-.public .site-header nav a[data-active]{color:var(--text);background:rgba(231,236,244,.07)}
+.public .site-header nav a:hover{color:var(--text);background:rgba(231,236,244,.07)}
+.public .site-header nav a[data-active]{color:var(--text);background:rgba(231,236,244,.1)}
 .public .site-header nav .nav-cta{margin-left:10px;padding:0 16px;background:var(--btn);color:var(--btn-text)}
 .public .site-header nav .nav-cta:hover{background:var(--btn-hover);color:var(--btn-text)}
 .public section[id]{scroll-margin-top:68px}
 
 /* Hero */
-.public .hero{position:relative;isolation:isolate;margin-top:-69px;padding-top:69px;overflow:hidden;border-bottom:1px solid var(--line)}
+.public .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
 .public .hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(231,236,244,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(231,236,244,.045) 1px,transparent 1px);background-size:64px 64px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 75% 70% at 50% 30%,#000 25%,transparent 75%)}
 .public .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(640px 420px at 78% 28%,var(--glow),transparent 70%),radial-gradient(520px 360px at 8% 0%,rgba(126,166,255,.07),transparent 70%)}
 .public .hero-inner{min-height:min(760px,calc(100svh - 68px));display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:64px;padding-block:88px 104px}
@@ -161,7 +163,9 @@
 .public .socials a:hover{color:var(--text)}
 
 /* Footer */
-.public .site-footer{border-top:1px solid var(--line);background:var(--bg-2)}
+/* Footer: the same raised navy as the header, so the two frame the page, with a thin blue line on top */
+.public .site-footer{position:relative;margin-top:40px;background:#131e34;border-top:1px solid var(--line-strong)}
+.public .site-footer::before{content:"";position:absolute;top:-1px;left:50%;width:min(720px,80%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(126,166,255,.9),transparent)}
 .public .footer-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:48px;padding-block:64px 48px}
 .public .footer-brand p{max-width:38ch;margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--text-2)}
 .public .footer-brand .footer-meta{margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--text-3)}
@@ -169,7 +173,7 @@
 .public .footer-col h2{margin-bottom:12px;font-size:13px;font-weight:500;color:var(--text-3)}
 .public .footer-col a{display:inline-flex;align-items:center;min-height:32px;font-size:15px;color:var(--text-2);text-decoration:none;transition:color .15s var(--ease)}
 .public .footer-col a:hover{color:var(--text)}
-.public .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px 28px;border-top:1px solid var(--line);font-size:13px;color:var(--text-3)}
+.public .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px 28px;border-top:1px solid var(--line-strong);font-size:13px;color:var(--text-3)}
 .public .footer-bottom a{text-decoration:none;transition:color .15s var(--ease)}
 .public .footer-bottom a:hover{color:var(--text)}
 
@@ -241,7 +245,6 @@
   .public .site-header nav::-webkit-scrollbar{display:none}
   .public .site-header nav a{flex:none;height:36px;padding:0 10px}
   .public .site-header nav .nav-cta{margin-left:auto}
-  .public .hero{margin-top:-99px;padding-top:99px}
   .public section[id]{scroll-margin-top:112px}
   .public .hero-inner,.public .hero-inner.has-photo{gap:40px;padding-block:40px 64px}
   .public .hero h1{font-size:clamp(34px,10vw,44px)}
