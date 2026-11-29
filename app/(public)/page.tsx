@@ -13,7 +13,9 @@ const Arrow = () => <svg className="arrow" width="16" height="16" viewBox="0 0 2
 export default async function Home() {
   const { profile, items, name } = await publicContent()
   const photo = profile?.photo_path && process.env.NEXT_PUBLIC_SUPABASE_URL ? `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/profile/${profile.photo_path}` : null
-  const projects = by(items, 'projects').sort((a, b) => Number(b.data.is_featured === 'yes') - Number(a.data.is_featured === 'yes'))
+  const projects = by(items, 'projects')
+  const featured = projects.filter(item => item.data.is_featured === 'yes')
+  const others = projects.filter(item => item.data.is_featured !== 'yes')
   const experience = by(items, 'experience')
   const skills = by(items, 'skills')
   const skillGroups = [...skills.reduce((groups, item) => groups.set(text(item, 'category') || 'Other', [...(groups.get(text(item, 'category') || 'Other') || []), item]), new Map<string, Item[]>())]
@@ -29,28 +31,42 @@ export default async function Home() {
           <p className="intro">{name}{profile?.location && <span> · {profile.location}</span>}</p>
           <h1>{profile?.headline || `Projects and experience by ${name}`}</h1>
           {profile?.short_bio && <p className="lead">{profile.short_bio}</p>}
-          <a className="primary-link" href="#work">See selected work</a>
+          <div className="hero-actions"><a className="primary-link" href="#work">See selected work</a><a className="secondary-link" href="#contact">Get in touch</a></div>
         </div>
         {photo && <figure className="hero-photo"><img src={photo} alt={`Portrait of ${name}`} width="480" height="600" /></figure>}
       </section>
 
       <section id="work" className="section wrap">
         <div className="section-heading"><h2>Selected work</h2><p>Projects and the problems they address</p></div>
-        <div className="project-grid">
-          {projects.length ? projects.map(item => {
+        {featured.length > 0 && <div className="project-grid">
+          {featured.map(item => {
             const href = `/projects/${text(item, 'slug')}`
             const cover = text(item, 'cover_path')
             return <article className="project" key={item.id}>
               {cover && <Link className="project-cover" href={href} tabIndex={-1} aria-hidden="true"><img src={`/api/project-media/${cover}`} alt="" width="800" height="500" loading="lazy" /></Link>}
               <div className="project-body">
-                <div className="project-top"><span>{text(item, 'technologies') || 'Project'}</span>{item.data.is_featured === 'yes' && <span className="featured-tag">Featured</span>}</div>
+                <p className="tech">{text(item, 'technologies') || 'Project'}</p>
                 <h3><Link href={href}>{text(item, 'title')}</Link></h3>
                 <p>{text(item, 'summary')}</p>
                 <Link className="text-link" href={href}>View project<Arrow /></Link>
               </div>
             </article>
-          }) : <p className="empty">Projects will appear here when published.</p>}
-        </div>
+          })}
+        </div>}
+        {others.length > 0 && <>
+          <h3 className="subheading">{featured.length ? 'More projects' : 'Projects'}</h3>
+          <ul className="project-list">
+            {others.map(item => <li key={item.id}>
+              <Link href={`/projects/${text(item, 'slug')}`}>
+                <span className="project-list-title">{text(item, 'title')}</span>
+                <span className="project-list-summary">{text(item, 'summary')}</span>
+                <span className="tech">{text(item, 'technologies')}</span>
+                <Arrow />
+              </Link>
+            </li>)}
+          </ul>
+        </>}
+        {!projects.length && <p className="empty">Projects will appear here when published.</p>}
       </section>
 
       <section id="about" className="section about-band">
