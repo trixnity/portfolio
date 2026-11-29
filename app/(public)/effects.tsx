@@ -3,10 +3,9 @@ import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 
 // Page effects, all optional: without JavaScript the page shows everything as is.
-// - header turns solid once the page scrolls
+// - header gains a soft shadow once the page scrolls
 // - nav marks the section being read
 // - blocks marked .reveal fade in as they enter the viewport
-// - cards marked .spot get a soft light that follows the pointer
 export default function Effects() {
   const pathname = usePathname()
   useEffect(() => {
@@ -42,16 +41,6 @@ export default function Effects() {
       blocks.filter(el => !el.classList.contains('in')).forEach(el => reveal.observe(el))
       cleanups.push(() => reveal.disconnect())
     }
-
-    const onMove = (event: PointerEvent) => {
-      const card = (event.target as Element | null)?.closest<HTMLElement>('.spot')
-      if (!card) return
-      const box = card.getBoundingClientRect()
-      card.style.setProperty('--mx', `${event.clientX - box.left}px`)
-      card.style.setProperty('--my', `${event.clientY - box.top}px`)
-    }
-    root.addEventListener('pointermove', onMove)
-    cleanups.push(() => root.removeEventListener('pointermove', onMove))
 
     return () => cleanups.forEach(fn => fn())
   }, [pathname])

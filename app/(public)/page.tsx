@@ -47,7 +47,7 @@ export default async function Home() {
         {featured.map(item => {
           const href = `/projects/${text(item, 'slug')}`
           const cover = text(item, 'cover_path')
-          return <article className="project spot reveal" key={item.id}>
+          return <article className="project reveal" key={item.id}>
             {cover && <Link className="project-cover" href={href} tabIndex={-1} aria-hidden="true"><img src={`/api/project-media/${cover}`} alt="" width="800" height="500" loading="lazy" /></Link>}
             <div className="project-body">
               <p className="tech">{text(item, 'technologies') || 'Project'}</p>
@@ -122,7 +122,7 @@ export default async function Home() {
     </section>
 
     <section id="contact" className="section wrap">
-      <div className="contact-panel spot reveal">
+      <div className="contact-panel reveal">
         <p className="eyebrow">06</p>
         <h2>Let’s talk about what you’re building</h2>
         {profile?.contact_email && <a className="contact-email" href={`mailto:${profile.contact_email}`}>{profile.contact_email}<Arrow /></a>}
